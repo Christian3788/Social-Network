@@ -1,0 +1,32 @@
+services:
+  commons-backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    image: commons-social-backend:latest
+    container_name: commons-backend
+    ports:
+      - "8080:8080"
+    volumes:
+      - commons_sqlite_data:/app/data
+      - commons_uploads:/app/uploads
+    environment:
+      - NODE_ENV=production
+      - PORT=8080
+    restart: unless-stopped
+
+  commons-frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    image: commons-social-frontend:latest
+    container_name: commons-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - commons-backend
+    restart: unless-stopped
+
+volumes:
+  commons_sqlite_data:
+  commons_uploads:

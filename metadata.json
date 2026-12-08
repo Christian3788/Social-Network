@@ -1,0 +1,6 @@
+{
+  "name": "Commons",
+  "description": "A social network with public and private profiles, followers, posts with granular privacy, groups, events, live WebSocket chats, and real-time notifications.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
